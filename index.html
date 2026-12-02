@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>走一條沒被定義的路 — 地科人的職涯求生筆記｜王禹翔</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Cold-Press Watercolor Paper Grain -->
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="paperTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paperTexture)" />
+  </svg>
+
+  <!-- Organic Watercolor Wash Filter Definition -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="watercolor-edge" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        <feGaussianBlur stdDeviation="2.5" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Light Watercolor Washes -->
+  <div class="ambient-washes" aria-hidden="true">
+    <div class="wash wash-apricot"></div>
+    <div class="wash wash-sky"></div>
+    <div class="wash wash-sage"></div>
+    <div class="wash wash-lavender"></div>
+    <div class="wash wash-honey"></div>
+  </div>
+
+  <!-- Top Editorial Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#cover" class="brand-mark">
+        <span class="brand-serif">OFF THE MAP</span>
+        <span class="brand-divider">·</span>
+        <span class="brand-date">2026.11.25</span>
+      </a>
+
+      <nav class="top-nav" aria-label="章節導覽">
+        <a href="#chapter-1" class="nav-pill" data-chapter="1">01 軌跡</a>
+        <a href="#chapter-2" class="nav-pill" data-chapter="2">02 定位</a>
+        <a href="#chapter-3" class="nav-pill" data-chapter="3">03 導航</a>
+        <a href="#chapter-4" class="nav-pill" data-chapter="4">04 留痕</a>
+        <a href="#reflection" class="nav-pill" data-chapter="5">心得</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggleNotesMode" class="ghost-btn" type="button" title="切換只看重點金句與核心筆記">
+          <span class="dot-indicator"></span>
+          <span>重點手札模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Bookmark Rail (Inspired by the Slide's 軌跡 / 定位 / 導航 / 留痕) -->
+  <aside class="bookmark-rail" aria-label="右側章節書籤">
+    <div class="rail-track">
+      <div class="rail-progress" id="railProgress"></div>
+    </div>
+    <a href="#chapter-1" class="rail-item" data-chapter="1">
+      <span class="rail-dot"></span>
+      <span class="rail-label">軌跡</span>
+    </a>
+    <a href="#chapter-2" class="rail-item" data-chapter="2">
+      <span class="rail-dot"></span>
+      <span class="rail-label">定位</span>
+    </a>
+    <a href="#chapter-3" class="rail-item" data-chapter="3">
+      <span class="rail-dot"></span>
+      <span class="rail-label">導航</span>
+    </a>
+    <a href="#chapter-4" class="rail-item" data-chapter="4">
+      <span class="rail-dot"></span>
+      <span class="rail-label">留痕</span>
+    </a>
+    <a href="#reflection" class="rail-item" data-chapter="5">
+      <span class="rail-dot"></span>
+      <span class="rail-label">心得</span>
+    </a>
+  </aside>
+
+  <main class="page-container">
+    <!-- HERO / COVER -->
+    <section id="cover" class="hero-section reveal is-visible">
+      <div class="hero-content">
+        <p class="hero-kicker">A Geo-Person's Career Survival Notes &amp; Crossover Journey</p>
+        <h1 class="hero-title">走一條沒被定義的路</h1>
+        <p class="hero-subtitle">地科人的職涯求生筆記與跨界冒險之旅</p>
+
+        <div class="speaker-stamp">
+          <div class="stamp-avatar" aria-hidden="true">禹</div>
+          <div class="stamp-meta">
+            <span class="stamp-name">王禹翔</span>
+            <span class="stamp-detail">2026.11.25 · 演講紀實與互動手札</span>
+          </div>
+        </div>
+
+        <div class="hero-tags">
+          <span>#路徑優化</span>
+          <span>#空間資訊</span>
+          <span>#數據治理</span>
+          <span>#行為分析</span>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#intro" class="primary-wash-btn">展開這趟旅途 →</a>
+          <a href="#outline" class="text-link-btn">瀏覽四個主題</a>
+        </div>
+      </div>
+
+      <!-- Light Warm Watercolor Horizon Illustration (Custom SVG) -->
+      <div class="hero-artwork" aria-hidden="true">
+        <svg viewBox="0 0 420 420" class="watercolor-splash-svg">
+          <g filter="url(#watercolor-edge)">
+            <path d="M210,56 C288,48 352,102 362,175 C372,248 334,335 256,356 C178,377 88,336 68,262 C48,188 92,98 158,68 C176,60 193,58 210,56 Z" fill="rgba(246, 198, 165, 0.42)" />
+            <path d="M242,88 C306,104 345,164 328,232 C311,300 240,342 172,318 C104,294 84,218 112,158 C140,98 188,74 242,88 Z" fill="rgba(187, 222, 214, 0.45)" />
+            <path d="M188,118 C245,95 304,132 308,196 C312,260 258,298 198,290 C138,282 108,224 128,172 C140,141 162,128 188,118 Z" fill="rgba(218, 206, 234, 0.46)" />
+            <circle cx="242" cy="186" r="52" fill="rgba(249, 226, 168, 0.55)" />
+          </g>
+          <!-- Delicate Ink Contour Map Lines -->
+          <g fill="none" stroke="rgba(105, 92, 78, 0.22)" stroke-width="1" stroke-dasharray="3 4">
+            <ellipse cx="212" cy="208" rx="135" ry="96" transform="rotate(-14 212 208)" />
+            <ellipse cx="212" cy="208" rx="95" ry="66" transform="rotate(-14 212 208)" />
+            <ellipse cx="212" cy="208" rx="52" ry="34" transform="rotate(-14 212 208)" />
+          </g>
+          <!-- Tiny Starlight & Compass Points -->
+          <g fill="rgba(110, 95, 82, 0.45)">
+            <circle cx="130" cy="140" r="2.2" />
+            <circle cx="290" cy="128" r="1.8" />
+            <circle cx="310" cy="258" r="2.4" />
+            <circle cx="152" cy="285" r="1.8" />
+            <circle cx="222" cy="108" r="1.5" />
+          </g>
+          <path d="M84,268 Q170,210 236,184 T336,138" fill="none" stroke="rgba(184, 110, 88, 0.55)" stroke-width="1.6" stroke-dasharray="5 5" />
+          <circle cx="84" cy="268" r="4" fill="#CC7357" opacity="0.7" />
+          <circle cx="236" cy="184" r="4.5" fill="#4E8C93" opacity="0.75" />
+          <circle cx="336" cy="138" r="4" fill="#6F689C" opacity="0.7" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- SPEAKER INTRO -->
+    <section id="intro" class="editorial-section reveal">
+      <div class="section-grid-2">
+        <div class="intro-quote-card watercolor-card">
+          <span class="card-eyebrow">SPEAKER PROFILE</span>
+          <h2 class="serif-heading">「我畢業於中正地環，<br />跟你們一樣是個地科人。」</h2>
+          <p class="lead-note">一個什麼都碰一點的地科人。</p>
+          <blockquote class="literary-quote">
+            雖然一路走來很不地科，<br />但我的每一步都跟過去息息相關。
+          </blockquote>
+        </div>
+
+        <div class="timeline-card watercolor-card">
+          <span class="card-eyebrow">履歷足跡（由近至遠）</span>
+          <ul class="career-list">
+            <li>
+              <span class="career-org">永聯物流開發 (ALP)</span>
+              <span class="career-role">資料科學家／專案副理</span>
+            </li>
+            <li>
+              <span class="career-org">和雲行動服務 (iRent)</span>
+              <span class="career-role">大數據工程師／分析師</span>
+            </li>
+            <li>
+              <span class="career-org">興創知能</span>
+              <span class="career-role">課長／專案經理</span>
+            </li>
+            <li>
+              <span class="career-org">中央氣象署地震測報中心</span>
+              <span class="career-role">助理研究員</span>
+            </li>
+            <li>
+              <span class="career-org">中正地環系／中央太遙中心</span>
+              <span class="career-role">地科與遙測起點</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTLINE -->
+    <section id="outline" class="editorial-section reveal">
+      <div class="section-header-center">
+        <span class="section-eyebrow">OUTLINE</span>
+        <h2 class="section-title">今天想聊的四個主題</h2>
+      </div>
+      <div class="outline-grid">
+        <a href="#chapter-1" class="outline-card theme-1">
+          <span class="outline-num">01</span>
+          <h3>軌跡</h3>
+          <p>所以這是一條什麼樣的路？</p>
+        </a>
+        <a href="#chapter-2" class="outline-card theme-2">
+          <span class="outline-num">02</span>
+          <h3>定位</h3>
+          <p>時不時確認一下手上有什麼？</p>
+        </a>
+        <a href="#chapter-3" class="outline-card theme-3">
+          <span class="outline-num">03</span>
+          <h3>導航</h3>
+          <p>AI 來了，是明燈還是迷霧？</p>
+        </a>
+        <a href="#chapter-4" class="outline-card theme-4">
+          <span class="outline-num">04</span>
+          <h3>留痕</h3>
+          <p>自己就是最好的引路人。</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 01: 軌跡 ==================== -->
+    <section id="chapter-1" class="chapter-section theme-1 reveal" data-chapter="1">
+      <div class="chapter-banner">
+        <span class="chapter-badge">① 所以這是一條什麼樣的路？</span>
+        <h2 class="chapter-title">軌跡：一條軌跡三個航點</h2>
+        <p class="chapter-subtitle">點擊下方三個水彩航點，比較產、官、學在工作內容、客戶提問與價值期待上的差異。</p>
+      </div>
+
+      <!-- Interactive Waypoints Explorer (Slides 4, 5, 6) -->
+      <div class="watercolor-card interactive-panel">
+        <div class="waypoints-bar" role="tablist" aria-label="職涯三個航點">
+          <button class="waypoint-btn is-active" data-stage="academic" role="tab" aria-selected="true">
+            <span class="orb orb-academic"></span>
+            <span class="wp-title">學術研究期</span>
+            <span class="wp-sub">中正地環・太遙・地震中心</span>
+          </button>
+          <span class="waypoint-connector" aria-hidden="true"></span>
+          <button class="waypoint-btn" data-stage="gov" role="tab" aria-selected="false">
+            <span class="orb orb-gov"></span>
+            <span class="wp-title">政府專案期</span>
+            <span class="wp-sub">興創知能</span>
+          </button>
+          <span class="waypoint-connector" aria-hidden="true"></span>
+          <button class="waypoint-btn" data-stage="biz" role="tab" aria-selected="false">
+            <span class="orb orb-biz"></span>
+            <span class="wp-title">商業應用期</span>
+            <span class="wp-sub">和雲 iRent・永聯 ALP</span>
+          </button>
+        </div>
+
+        <div class="waypoint-detail-grid" id="stageDetailPanel">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Constant Bedrock (Slide 6) -->
+        <div class="bedrock-strip">
+          <div class="bedrock-label">不變的底層能力</div>
+          <div class="bedrock-pillars">
+            <div class="pillar"><strong>GPS</strong><span>全球定位</span></div>
+            <div class="pillar"><strong>GIS</strong><span>地理資訊系統</span></div>
+            <div class="pillar"><strong>RS</strong><span>遙測</span></div>
+          </div>
+          <p class="bedrock-takeaway">「跨領域不是否定過去，而是帶著既有的專業，換個戰場解決問題。」</p>
+        </div>
+      </div>
+
+      <!-- Interactive Pipeline Comparison (Slides 7 & 8) -->
+      <div class="watercolor-card interactive-panel mt-gap">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">從地科人變成資料人</span>
+            <h3 class="panel-title">同一條資料流程，不同的分工密度</h3>
+          </div>
+          <div class="segmented-control" role="group" aria-label="切換流程視角">
+            <button class="seg-btn is-active" data-pipeline="academic">學術研究：一人多工</button>
+            <button class="seg-btn" data-pipeline="commercial">商業應用：精細分工</button>
+          </div>
+        </div>
+
+        <div class="pipeline-stages" id="pipelineStages">
+          <div class="pipe-step" data-col="1"><span>1</span>取得資料</div>
+          <div class="pipe-step" data-col="2"><span>2</span>資料前處理</div>
+          <div class="pipe-step" data-col="3"><span>3</span>模型訓練</div>
+          <div class="pipe-step" data-col="4"><span>4</span>模型評估</div>
+          <div class="pipe-step" data-col="5"><span>5</span>決策應用</div>
+        </div>
+
+        <div id="pipelineRolesView" class="pipeline-roles-view">
+          <!-- Populated dynamically by app.js -->
+        </div>
+        <p class="panel-footnote" id="pipelineFootnote">學術上往往由一個人，或少少的兩三人，完成每個元件的工作。</p>
+      </div>
+
+      <!-- Daily Routine Reflection Poll (Slide 9) -->
+      <div class="watercolor-card interactive-panel mt-gap">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">關於資料人的日常</span>
+            <h3 class="panel-title">在 AI 還沒介入時，你認為哪個環節最花時間？</h3>
+          </div>
+          <span class="hint-chip">點擊卡片分享直覺</span>
+        </div>
+        <div class="routine-grid" id="routineGrid">
+          <button class="routine-card" data-task="req">
+            <span class="routine-icon">💬</span>
+            <strong>接需求</strong>
+            <span class="routine-sub">釐清真正要解的問題</span>
+          </button>
+          <button class="routine-card" data-task="clean">
+            <span class="routine-icon">🧹</span>
+            <strong>洗資料</strong>
+            <span class="routine-sub">缺值、格式與異常清理</span>
+          </button>
+          <button class="routine-card" data-task="schedule">
+            <span class="routine-icon">⏱️</span>
+            <strong>看排程</strong>
+            <span class="routine-sub">監控資料流與自動化</span>
+          </button>
+          <button class="routine-card" data-task="code">
+            <span class="routine-icon">⌨️</span>
+            <strong>寫程式</strong>
+            <span class="routine-sub">實作邏輯與模型腳本</span>
+          </button>
+          <button class="routine-card" data-task="chart">
+            <span class="routine-icon">📊</span>
+            <strong>畫圖表</strong>
+            <span class="routine-sub">視覺化呈現與說故事</span>
+          </button>
+        </div>
+        <div class="reflection-box" id="routineFeedback" hidden></div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 02: 定位 ==================== -->
+    <section id="chapter-2" class="chapter-section theme-2 reveal" data-chapter="2">
+      <div class="chapter-banner">
+        <span class="chapter-badge">② 時不時確認一下手上有什麼？</span>
+        <h2 class="chapter-title">定位：成為多維度時空資料專家</h2>
+        <p class="chapter-subtitle">面對跨領域修課地圖的迷惘，試著切換視角，看見隱藏在背後的「時間 × 空間」共通脈絡。</p>
+      </div>
+
+      <!-- Interactive Course Map (Slides 10 & 11) -->
+      <div class="watercolor-card interactive-panel">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">從修課地圖開始 → 找到學科共通點</span>
+            <h3 class="panel-title" id="courseMapHeading">好像都會一點？好像不夠專精？</h3>
+          </div>
+          <button id="toggleCourseLens" class="lens-toggle-btn" type="button">
+            <span>切換為「時間 × 空間」共通視角</span>
+          </button>
+        </div>
+
+        <div class="course-map-wrapper" id="courseMapWrapper">
+          <div class="course-columns">
+            <div class="course-col">
+              <h4>地球科學</h4>
+              <ul>
+                <li data-flow="observe">地質學</li>
+                <li data-flow="observe">氣象學</li>
+                <li data-flow="process">衛星遙測學</li>
+                <li data-flow="analyze">地震學</li>
+                <li data-flow="analyze">氣候學</li>
+                <li data-flow="observe">海洋學</li>
+              </ul>
+            </div>
+            <div class="course-col">
+              <h4>共同核心</h4>
+              <ul>
+                <li data-flow="observe">普物普化</li>
+                <li data-flow="analyze">全球環境變遷</li>
+                <li data-flow="process">地理資訊系統</li>
+                <li data-flow="analyze">資料處理分析</li>
+                <li data-flow="observe">基礎生態學</li>
+                <li data-flow="process">環境影響評估</li>
+              </ul>
+            </div>
+            <div class="course-col">
+              <h4>生命科學</h4>
+              <ul>
+                <li data-flow="process">生物化學</li>
+                <li data-flow="observe">脊椎動物學</li>
+                <li data-flow="observe">植物生理學</li>
+                <li data-flow="observe">海洋生物學</li>
+                <li data-flow="process">分子生物學</li>
+                <li data-flow="analyze">動物行為學</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Overlay revealed in lens mode -->
+          <div class="course-lens-overlay" id="courseLensOverlay">
+            <div class="lens-badge">時間 vs 空間</div>
+            <div class="lens-flow">
+              <div class="lens-node" data-filter="observe">
+                <span class="lens-icon">📡</span>
+                <strong>實地觀測</strong>
+                <small>感知真實世界的物理量測</small>
+              </div>
+              <span class="lens-arrow">→</span>
+              <div class="lens-node" data-filter="process">
+                <span class="lens-icon">🧪</span>
+                <strong>資料處理</strong>
+                <small>雜訊過濾、坐標與格式對齊</small>
+              </div>
+              <span class="lens-arrow">→</span>
+              <div class="lens-node" data-filter="analyze">
+                <span class="lens-icon">📈</span>
+                <strong>數據分析</strong>
+                <small>解讀時空變異與背後規律</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="panel-footnote" id="courseMapFootnote">夾在地科和生科（環工）之間，以後怎麼辦？試著點擊右上角切換視角。</p>
+      </div>
+
+      <!-- Core Advantage Statement (Slide 12) -->
+      <div class="watercolor-card advantage-card mt-gap">
+        <div class="advantage-text">
+          <span class="card-eyebrow">梳理優勢成為專家</span>
+          <ul class="clean-bullets">
+            <li>一般工程師擅長按照規格開發系統、寫演算法，但經常缺乏對<strong>實體世界物理規律</strong>的理解，與<strong>真實時序空間資料</strong>的感知。</li>
+            <li>當產品需要落地使用、服務需要與人接觸、城市的運作要走向智慧化，就會需要看得懂自然現象與時空變化的地科人。</li>
+          </ul>
+          <div class="expert-banner">
+            <span>地科人應該都可以是個</span>
+            <strong>多維度時空資料專家</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Honeycomb Domain Map (Slide 13) -->
+      <div class="watercolor-card interactive-panel mt-gap">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">選擇比你想的還多</span>
+            <h3 class="panel-title">只要產業能跟實體世界接軌，都會有位置</h3>
+          </div>
+        </div>
+        <p class="panel-desc">選擇可以很多，但有時候也需要特化特定領域的專業知識。點選分類或任一個六角形領域，查看時空資料專家的切入點：</p>
+
+        <div class="hex-filters" id="hexFilters">
+          <button class="filter-chip is-active" data-cat="all">全部領域 (31)</button>
+          <button class="filter-chip" data-cat="earth">自然與工程</button>
+          <button class="filter-chip" data-cat="public">公部門與永續</button>
+          <button class="filter-chip" data-cat="biz">商業移動與生活</button>
+          <button class="filter-chip" data-cat="tech">空間與雲端軟體</button>
+        </div>
+
+        <div class="hex-cloud" id="hexCloud">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="hex-inspector" id="hexInspector">
+          <span class="inspector-tag">領域筆記</span>
+          <p>點擊任一領域標籤，探索「多維度時空資料專家」在該領域的角色可能。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 03: 導航 ==================== -->
+    <section id="chapter-3" class="chapter-section theme-3 reveal" data-chapter="3">
+      <div class="chapter-banner">
+        <span class="chapter-badge">③ AI 來了，是明燈還是迷霧？</span>
+        <h2 class="chapter-title">導航：在角色模糊的時代校準方向</h2>
+        <p class="chapter-subtitle">一個人加上足夠的 AI token 就能切換多種角色，但東西能跑，不代表結果正確。</p>
+      </div>
+
+      <!-- AI Ecosystem & Role Blur (Slides 14, 15, 16) -->
+      <div class="watercolor-card interactive-panel">
+        <span class="card-eyebrow">正在改變的工作日常</span>
+        <h3 class="panel-title">它讓角色變模糊了：從一個人變成一個團隊</h3>
+        <div class="ai-pills-row">
+          <span class="ai-chip">ChatGPT</span>
+          <span class="ai-chip">Gemini</span>
+          <span class="ai-chip">Claude</span>
+          <span class="ai-chip">Perplexity</span>
+          <span class="ai-chip">DeepSeek</span>
+          <span class="ai-chip">Copilot</span>
+          <span class="ai-chip">Grok</span>
+          <span class="ai-chip">Meta AI</span>
+        </div>
+        <p class="panel-desc">大型語言模型不只會聊天，也把觸手伸進各式各樣的工具，讓一個人就能撐起一條龍流程：</p>
+
+        <div class="role-blur-grid">
+          <div class="blur-col">
+            <span class="blur-label">以前｜一個角色、一種職能</span>
+            <ul class="blur-list old">
+              <li>專案管理師</li>
+              <li>前端工程師</li>
+              <li>商業分析師</li>
+              <li>資料工程師</li>
+              <li>資料分析師</li>
+              <li>資料科學家</li>
+            </ul>
+          </div>
+          <div class="blur-arrow" aria-hidden="true">→</div>
+          <div class="blur-col">
+            <span class="blur-label">現在｜多種工具集於一身</span>
+            <ul class="blur-list new">
+              <li><strong>Notion</strong> <span>管專案</span></li>
+              <li><strong>Figma</strong> <span>做介面</span></li>
+              <li><strong>Gamma</strong> <span>做簡報</span></li>
+              <li><strong>Canva</strong> <span>做設計・簡報</span></li>
+              <li><strong>Claude Code／Codex</strong> <span>寫程式</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="one-person-team">
+          <span class="team-step">提案發想</span>
+          <span class="team-sep">→</span>
+          <span class="team-step">議題研究</span>
+          <span class="team-sep">→</span>
+          <span class="team-step">建知識庫</span>
+          <span class="team-sep">→</span>
+          <span class="team-step">程式開發</span>
+          <span class="team-sep">→</span>
+          <span class="team-step">品質審查</span>
+        </div>
+        <p class="panel-footnote">「這個團隊做事很快，但是那些產出真的能用嗎？」</p>
+      </div>
+
+      <!-- Interactive Geocoding Case Study (Slide 17) -->
+      <div class="watercolor-card interactive-panel mt-gap">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">人人都會犯錯，它也不例外</span>
+            <h3 class="panel-title">實戰推演：請 AI 把店舖地址轉經緯度</h3>
+          </div>
+          <span class="hint-chip">依序點擊步驟驗收</span>
+        </div>
+
+        <div class="case-stepper" id="caseStepper">
+          <button class="case-step is-active" data-step="1">
+            <span class="step-idx">01</span>
+            <strong>我給任務</strong>
+            <p>請 AI 把店舖地址拿去轉經緯度</p>
+          </button>
+          <button class="case-step" data-step="2">
+            <span class="step-idx">02</span>
+            <strong>交出結果</strong>
+            <p>AI 把地址拿去打 API，得到經緯度</p>
+          </button>
+          <button class="case-step" data-step="3">
+            <span class="step-idx">03</span>
+            <strong>發現問題</strong>
+            <p>把結果畫在地圖，發現店舖落在同地點</p>
+          </button>
+          <button class="case-step" data-step="4">
+            <span class="step-idx">04</span>
+            <strong>得到答案</strong>
+            <p>地址品質不好，沒事先提醒 AI 不知道</p>
+          </button>
+        </div>
+
+        <div class="case-visual-stage" id="caseVisualStage">
+          <!-- Miniature SVG Map showing normal vs collapsed pins -->
+          <div class="mini-map-box">
+            <svg viewBox="0 0 360 170" class="mini-map-svg" id="caseMapSvg">
+              <rect x="0" y="0" width="360" height="170" rx="10" fill="#F8F4EA" />
+              <!-- Soft watercolor street/river strokes -->
+              <path d="M-10,125 Q95,95 190,115 T370,85" fill="none" stroke="rgba(165, 204, 212, 0.55)" stroke-width="14" stroke-linecap="round" />
+              <path d="M55,10 L105,165 M215,10 L185,165 M300,15 L320,160" stroke="rgba(180, 165, 148, 0.25)" stroke-width="2" />
+              <path d="M15,52 L345,42 M20,108 L340,132" stroke="rgba(180, 165, 148, 0.25)" stroke-width="2" />
+              <!-- Store pins layer controlled by JS -->
+              <g id="mapPinsLayer"></g>
+            </svg>
+          </div>
+          <div class="case-narrative" id="caseNarrative">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="formula-callout">
+          <div class="formula-main">東西能跑 ≠ 產出合理 ≠ 結果正確</div>
+          <p>驗收成果需要一點「合不合理」的直覺，這正是地科人骨子裡的優勢。</p>
+        </div>
+      </div>
+
+      <!-- AI Amplifier Interactive Toggle (Slide 18) -->
+      <div class="watercolor-card interactive-panel mt-gap">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">它其實是個放大器</span>
+            <h3 class="panel-title">放大的，是已經存在的東西</h3>
+          </div>
+          <div class="segmented-control" role="group" aria-label="切換放大結果">
+            <button class="seg-btn is-active" data-amp="compare">並排對照</button>
+            <button class="seg-btn" data-amp="fragmented">破碎歷程 × AI</button>
+            <button class="seg-btn" data-amp="solid">堅厚基礎 × AI</button>
+          </div>
+        </div>
+
+        <div class="amplifier-grid" id="amplifierGrid">
+          <div class="amp-card amp-warn" data-type="fragmented">
+            <div class="amp-eq">
+              <span class="amp-input">破碎的學習歷程</span>
+              <span class="amp-mult">× AI</span>
+            </div>
+            <div class="amp-output orb-soft-gray">盲點被放大</div>
+            <p class="amp-note">不知道該問什麼問題，也看不出 AI 哪裡在胡說八道。</p>
+          </div>
+          <div class="amp-card amp-good" data-type="solid">
+            <div class="amp-eq">
+              <span class="amp-input">堅厚的學科基礎</span>
+              <span class="amp-mult">× AI</span>
+            </div>
+            <div class="amp-output orb-soft-rose">效率被提升</div>
+            <p class="amp-note">具備「合不合理」的物理與時空直覺，能快速引導並驗收產出。</p>
+          </div>
+        </div>
+        <p class="panel-footnote">「既然放大的是已有的東西，那在學期間能留下什麼就變得比過去更重要。」</p>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 04: 留痕 ==================== -->
+    <section id="chapter-4" class="chapter-section theme-4 reveal" data-chapter="4">
+      <div class="chapter-banner">
+        <span class="chapter-badge">④ 自己就是最好的引路人。</span>
+        <h2 class="chapter-title">留痕：保留資訊消化的自主權</h2>
+        <p class="chapter-subtitle">AI 時代最稀缺的不是產出速度，而是親自探索所累積的直覺與判斷力。</p>
+      </div>
+
+      <!-- Infobesity & Before/After AI Dot Matrix (Slide 19) -->
+      <div class="watercolor-card interactive-panel">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">小心別被牽著鼻子走</span>
+            <h3 class="panel-title">你會資訊焦慮嗎？產出速度變快了、注意力卻破碎了</h3>
+          </div>
+          <div class="segmented-control" role="group" aria-label="切換 AI 前後生態對比">
+            <button class="seg-btn is-active" data-matrix="both">Before / After 對照</button>
+            <button class="seg-btn" data-matrix="before">BEFORE AI</button>
+            <button class="seg-btn" data-matrix="after">AFTER AI</button>
+          </div>
+        </div>
+
+        <div class="infobesity-layout">
+          <div class="infobesity-copy">
+            <ul class="clean-bullets">
+              <li>提升掌握能力，越了解的議題，越有機會介入。</li>
+              <li>留下學習的痕跡，試著保留資訊消化的自主權。</li>
+            </ul>
+            <details class="infobesity-accordion" open>
+              <summary>什麼是「資訊焦慮（Infobesity）」？</summary>
+              <p>資訊量與產出速度超過消化能力的狀態；AI 讓內容變多變快，注意力反而被稀釋。</p>
+            </details>
+          </div>
+
+          <div class="matrix-compare" id="matrixCompare">
+            <div class="matrix-box matrix-before" id="matrixBefore">
+              <div class="matrix-head">BEFORE AI</div>
+              <div class="matrix-group">
+                <span class="mg-label">IDEAS</span>
+                <div class="dot-grid" data-dots="4" data-cols="2"></div>
+              </div>
+              <div class="matrix-group">
+                <span class="mg-label">BUILDERS</span>
+                <div class="dot-grid" data-dots="12" data-cols="4"></div>
+              </div>
+              <div class="matrix-group">
+                <span class="mg-label">USERS</span>
+                <div class="dot-grid" data-dots="80" data-cols="16"></div>
+              </div>
+            </div>
+
+            <div class="matrix-box matrix-after" id="matrixAfter">
+              <div class="matrix-head">AFTER AI</div>
+              <div class="matrix-group">
+                <span class="mg-label">IDEAS</span>
+                <div class="dot-grid is-coral" data-dots="80" data-cols="16"></div>
+              </div>
+              <div class="matrix-group">
+                <span class="mg-label">BUILDERS</span>
+                <div class="dot-grid is-coral" data-dots="36" data-cols="12"></div>
+              </div>
+              <div class="matrix-group">
+                <span class="mg-label">USERS</span>
+                <div class="dot-grid is-coral is-sparse" data-dots="3" data-cols="3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exploration Cycle & Action Builder (Slides 20 & 21) -->
+      <div class="watercolor-card interactive-panel mt-gap">
+        <span class="card-eyebrow">現在開始留下探索的痕跡</span>
+        <h3 class="panel-title">做什麼都好，打造你的「留痕行動小卡」</h3>
+
+        <div class="exploration-loop">
+          <div class="loop-node">
+            <span class="loop-circle">🔍</span>
+            <strong>找個議題</strong>
+          </div>
+          <span class="loop-dash"></span>
+          <div class="loop-node">
+            <span class="loop-circle">💬</span>
+            <strong>深度對談</strong>
+          </div>
+          <span class="loop-dash"></span>
+          <div class="loop-node">
+            <span class="loop-circle">🛠️</span>
+            <strong>動手實作</strong>
+          </div>
+          <span class="loop-dash"></span>
+          <div class="loop-node">
+            <span class="loop-circle">✍️</span>
+            <strong>記錄過程</strong>
+          </div>
+        </div>
+        <p class="loop-caption">AI 越來越會產出，但分辨結果「合不合理」的直覺，只能靠親自探索累積。</p>
+
+        <!-- Interactive Bookmark Card Generator -->
+        <div class="action-builder">
+          <div class="builder-controls">
+            <label class="builder-label">1. 選擇你想留痕的形式（做什麼都好）：</label>
+            <div class="medium-chips" id="mediumChips">
+              <button class="medium-chip is-active" data-medium="一份簡報">一份簡報</button>
+              <button class="medium-chip" data-medium="一篇文章">一篇文章</button>
+              <button class="medium-chip" data-medium="一支影片">一支影片</button>
+              <button class="medium-chip" data-medium="一首音樂">一首音樂</button>
+              <button class="medium-chip" data-medium="一個網站">一個網站</button>
+            </div>
+            <label class="builder-label" for="topicInput">2. 寫下一個你好奇的時空／生活議題（選填）：</label>
+            <input id="topicInput" class="literary-input" type="text" placeholder="例如：校園周邊雨天通勤路徑、家鄉十年海岸線變化⋯" maxlength="60" />
+          </div>
+
+          <div class="pledge-card" id="pledgeCard">
+            <div class="pledge-stamp">OFF THE MAP · 留痕筆記</div>
+            <p class="pledge-text" id="pledgeText">
+              我決定挑選一個好奇的議題，透過深度對談與動手實作，用<strong>「一份簡報」</strong>記錄探索過程，累積屬於自己的直覺與判斷力。
+            </p>
+            <button id="copyPledgeBtn" class="soft-action-btn" type="button">複製這張行動卡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 05 / REFLECTION: 心得區 ==================== -->
+    <section id="reflection" class="chapter-section theme-5 reveal" data-chapter="5">
+      <div class="chapter-banner">
+        <span class="chapter-badge">✦ 聽後感・個人反思與沉澱</span>
+        <h2 class="chapter-title">演講心得：重新看見地科人的可能</h2>
+        <p class="chapter-subtitle">從原本對學科對應關係的既定印象，到看見「帶着專業跨出邊界」與「保留獨立判斷」的價值。</p>
+      </div>
+
+      <div class="watercolor-card reflection-essay-card">
+        <div class="panel-header-row">
+          <div>
+            <span class="card-eyebrow">PERSONAL REFLECTION</span>
+            <h3 class="panel-title">聽講隨筆與四個反思切面</h3>
+          </div>
+          <div class="reflection-filter-bar" id="reflectionFilters" role="group" aria-label="篩選心得重點段落">
+            <button class="filter-chip is-active" data-ref="all">全篇閱讀</button>
+            <button class="filter-chip" data-ref="1">打破單一路徑</button>
+            <button class="filter-chip" data-ref="2">能力轉化</button>
+            <button class="filter-chip" data-ref="3">AI 與判斷力</button>
+            <button class="filter-chip" data-ref="4">自己的引路人</button>
+          </div>
+        </div>
+
+        <div class="reflection-body" id="reflectionBody">
+          <article class="reflection-para" data-ref="1">
+            <div class="para-aside">
+              <span class="para-num">01</span>
+              <span class="para-tag">重新認識職涯邊界</span>
+            </div>
+            <p>聽完演講後，我對地球科學未來的職涯發展有了不同的想法。過去我對地科相關工作的印象，大多停留在學術研究、氣象預報、地質調查或環境監測等領域，認為大學所學的科目與未來職業應該有相當明確的對應關係。然而，這次演講從學術研究、政府專案到商業應用的職涯經歷，讓我了解到地科背景其實能夠延伸到許多不同產業。</p>
+          </article>
+
+          <article class="reflection-para" data-ref="2">
+            <div class="para-aside">
+              <span class="para-num">02</span>
+              <span class="para-tag">帶著專業跨界解題</span>
+            </div>
+            <p>其中，讓我印象最深刻的是跨領域並不是否定過去所學，而是帶著既有的專業，到不同的領域解決問題這件事。例如地科所學的實地觀測、資料處理與數據分析能力，不只可以應用在自然科學研究，也能運用在物流路線優化、交通分析及智慧城市等領域。這讓我發現，地科並不是只能走傳統的研究路線，真正重要的是如何將所學轉化成其他產業需要的能力。</p>
+          </article>
+
+          <article class="reflection-para" data-ref="3">
+            <div class="para-aside">
+              <span class="para-num">03</span>
+              <span class="para-tag">AI 時代的學科直覺</span>
+            </div>
+            <p>另外，演講中對於 AI 的討論也讓我很有感觸。現在 AI 能夠協助撰寫程式、整理資料甚至製作簡報，大幅提升工作的效率，但東西能夠執行不代表結果一定合理，更不代表內容完全正確。因此，專業知識與獨立判斷能力仍然非常重要。尤其地球科學涉及許多真實世界的自然現象，如果缺乏基本的學科知識，就很難判斷 AI 所產生的結果是否符合實際情況。</p>
+          </article>
+
+          <article class="reflection-para" data-ref="4">
+            <div class="para-aside">
+              <span class="para-num">04</span>
+              <span class="para-tag">自己就是最好的引路人</span>
+            </div>
+            <p>最後，我認為演講中「自己就是最好的引路人」這句話很值得思考。比起一味追求熱門技能或擔心未來的職業選擇，不如在學期間多接觸不同議題，透過實際操作、探索與紀錄，逐漸找到自己的興趣與優勢。這場演講讓我了解到，未來的道路不一定需要一開始就有明確的方向，重要的是持續累積能力，並且勇於嘗試不同的可能性。</p>
+          </article>
+        </div>
+
+        <blockquote class="reflection-closing-quote">
+          「未來的道路不一定需要一開始就有明確的方向，重要的是持續累積能力，並且勇於嘗試不同的可能性。」
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FOOTER / CLOSING (Slides 21 & 22) -->
+    <footer class="closing-section reveal">
+      <div class="watercolor-card closing-card">
+        <div class="closing-top">
+          <span class="brand-serif-lg">Thank You</span>
+          <p class="closing-sub">走一條沒被定義的路，把每一步都寫成自己的地圖。</p>
+        </div>
+
+        <div class="closing-grid">
+          <div class="closing-box">
+            <span class="card-eyebrow">延伸閱讀與創作基地</span>
+            <h4>包浩斯數據實驗室（Bauhaus Data Lab）</h4>
+            <p>instagram.com/bauhaus.data.lab</p>
+          </div>
+          <div class="closing-box">
+            <span class="card-eyebrow">Slido QA 時間</span>
+            <h4>匿名提問、按讚，讓好問題浮上來</h4>
+            <p>把演講中的疑惑變成下一次探索的起點。</p>
+          </div>
+        </div>
+
+        <div class="closing-meta">
+          <span>紀錄整理：王禹翔《走一條沒被定義的路》演講（2026.11.25）</span>
+          <a href="#cover" class="back-top-link">回到頂端 ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
